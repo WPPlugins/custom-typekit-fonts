@@ -79,10 +79,9 @@ if ( ! class_exists( 'Custom_Typekit_Fonts_Admin' ) ) :
 							<div class="notice notice-error is-dismissible">
 								<p><?php _e( 'Please Enter the Valid Kit ID to get the kit details.', 'custom-typekit-fonts' ); ?></p>
 							</div>
-						<?php
-						} // Kit is empty.
-						elseif ( isset( $_POST['custom-typekit-empty-notice'] ) && $_POST['custom-typekit-empty-notice'] ) {
-						?>
+							<?php
+						} elseif ( isset( $_POST['custom-typekit-empty-notice'] ) && $_POST['custom-typekit-empty-notice'] ) {
+							?>
 							<div class="notice notice-warning is-dismissible">
 								<p><?php _e( 'This Kit is empty. Please add some fonts in it.', 'custom-typekit-fonts' ); ?></p>
 							</div>
@@ -132,6 +131,10 @@ if ( ! class_exists( 'Custom_Typekit_Fonts_Admin' ) ) :
 		 * @since 1.0.0
 		 */
 		public function enqueue_scripts() {
+
+			if ( 'appearance_page_custom-typekit-fonts' !== get_current_screen()->id ) {
+				return;
+			}
 
 			wp_enqueue_style( 'custom-typekit-fonts-css', CUSTOM_TYPEKIT_FONTS_URI . 'assets/css/custom-typekit-fonts.css', array(), CUSTOM_TYPEKIT_FONTS_VER );
 
